@@ -1,0 +1,110 @@
+/* ===== Temel Ayarlar ===== */
+:root{
+  --bg: #0b0c10;
+  --bg-soft:#111318;
+  --text:#e6e6e6;
+  --muted:#adb5bd;
+  --primary:#5b8cff;
+  --primary-ink:#0b1a4a;
+  --card:#151823;
+  --border:#222631;
+  --radius:14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#ffffff; --bg-soft:#f7f8fb; --text:#0b0c10; --muted:#4b5563;
+    --card:#ffffff; --border:#e5e7eb; --primary:#355cff; --primary-ink:#11206b;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--text); background:var(--bg);
+}
+
+/* ===== Yardımcı ===== */
+.container{width:min(1100px, 92%); margin-inline:auto}
+.section{padding:72px 0}
+.section.alt{background:var(--bg-soft)}
+.grid-2{display:grid; gap:28px; grid-template-columns:1.1fr .9fr}
+@media (max-width: 860px){ .grid-2{grid-template-columns:1fr} }
+.checks{padding:0; margin:.5rem 0 0; list-style:none}
+.checks li{margin:.25rem 0; padding-left:1.4rem; position:relative}
+.checks li::before{
+  content:"✓"; position:absolute; left:0; top:0; color:var(--primary); font-weight:700
+}
+.meta{display:grid; grid-template-columns:auto 1fr; gap:8px 14px; margin:0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+
+/* ===== Header / Nav ===== */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(180%) blur(10px);
+  background:color-mix(in oklab, var(--bg), transparent 30%);
+  border-bottom:1px solid var(--border);
+}
+.site-header .container{display:flex; align-items:center; justify-content:space-between}
+.logo{font-weight:800; letter-spacing:.08em; text-decoration:none; color:var(--text); padding:.9rem 0}
+.nav a{
+  color:var(--text); text-decoration:none; margin-left:18px; font-weight:600;
+  padding:.5rem .9rem; border-radius:10px; border:1px solid transparent
+}
+.nav a:hover{border-color:var(--border)}
+.btn{
+  border:1px solid var(--border); border-radius:12px; padding:.6rem 1rem;
+  text-decoration:none; display:inline-block
+}
+.btn--primary{
+  background:linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary), black 12%));
+  color:#fff; border-color:transparent; box-shadow:var(--shadow)
+}
+.btn--primary:hover{filter:saturate(1.1)}
+
+/* ===== Hero ===== */
+.hero{
+  background:
+    radial-gradient(1200px 500px at 50% -10%, color-mix(in oklab, var(--primary), transparent 70%), transparent),
+    linear-gradient(180deg, color-mix(in oklab, var(--bg), #000 6%), var(--bg));
+  padding:120px 0 80px;
+  border-bottom:1px solid var(--border);
+}
+.hero__inner{ text-align:center }
+.hero h1{font-size:clamp(32px, 4vw, 56px); margin:0 0 .5rem}
+.hero p{color:var(--muted); margin:0 0 1.25rem}
+
+/* ===== Kartlar ===== */
+.cards{
+  display:grid; gap:20px;
+  grid-template-columns:repeat(3, 1fr);
+}
+@media (max-width: 900px){ .cards{grid-template-columns:repeat(2, 1fr)} }
+@media (max-width: 600px){ .cards{grid-template-columns:1fr} }
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; box-shadow:var(--shadow); transition:transform .2s ease;
+}
+.card:hover{ transform: translateY(-4px) }
+.card .link{ color:var(--primary); text-decoration:none; font-weight:700 }
+
+/* ===== Form ===== */
+.form{display:grid; gap:12px}
+.form label{display:grid; gap:6px; font-weight:600}
+input, textarea, select, button{
+  font:inherit; color:inherit
+}
+input, textarea, select{
+  background:var(--bg-soft); border:1px solid var(--border);
+  padding:.7rem .8rem; border-radius:12px; outline:none;
+}
+input:focus, textarea:focus{ border-color:var(--primary) }
+
+/* ===== Footer ===== */
+.site-footer{
+  padding:40px 0; border-top:1px solid var(--border); background:var(--bg-soft)
+}
+.site-footer small{color:var(--muted)}

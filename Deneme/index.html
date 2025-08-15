@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kenan • Portfolyo</title>
+  <meta name="description" content="Kenan'ın portfolyo sitesi: projeler, hizmetler ve iletişim." />
+
+  <!-- ====== STYLES ====== -->
+  <style>
+    /* ---------- Tema Değişkenleri ---------- */
+    :root{
+      --bg: #0b0c10;
+      --bg-soft:#111318;
+      --panel:#141822;
+      --text:#e8e8e8;
+      --muted:#a9b0bd;
+      --primary:#6b8cff;
+      --primary-ink:#0f1a51;
+      --border:#222631;
+      --radius:16px;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --shadow-sm: 0 8px 20px rgba(0,0,0,.25);
+      --ring: 0 0 0 3px color-mix(in oklab, var(--primary), transparent 70%);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#ffffff; --bg-soft:#f6f7fb; --panel:#ffffff; --text:#0b0c10; --muted:#4b5563;
+        --primary:#3b66ff; --primary-ink:#0e1c63; --border:#e7e8ef;
+        --shadow: 0 18px 50px rgba(0,0,0,.10);
+        --shadow-sm: 0 8px 20px rgba(0,0,0,.08);
+      }
+    }
+    html[data-theme="dark"]{
+      --bg: #0b0c10; --bg-soft:#111318; --panel:#141822; --text:#e8e8e8; --muted:#a9b0bd;
+      --primary:#6b8cff; --primary-ink:#0f1a51; --border:#222631;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --shadow-sm: 0 8px 20px rgba(0,0,0,.25);
+    }
+    html[data-theme="light"]{
+      --bg:#ffffff; --bg-soft:#f6f7fb; --panel:#ffffff; --text:#0b0c10; --muted:#4b5563;
+      --primary:#3b66ff; --primary-ink:#0e1c63; --border:#e7e8ef;
+      --shadow: 0 18px 50px rgba(0,0,0,.10);
+      --shadow-sm: 0 8px 20px rgba(0,0,0,.08);
+    }
+
+    /* ---------- Reset & Temel ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text); background:var(--bg);
+      background-image:
+        radial-gradient(1000px 500px at 70% -10%, color-mix(in oklab, var(--primary), transparent 80%), transparent),
+        radial-gradient(700px 300px at -10% 30%, color-mix(in oklab, var(--primary), transparent 86%), transparent);
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit}
+
+    .container{width:min(1180px, 92%); margin-inline:auto}
+    .section{padding:90px 0}
+    .section.alt{background:var(--bg-soft)}
+    .heading{font-size:clamp(28px,4vw,46px); margin:0 0 10px}
+    .sub{color:var(--muted); margin:0 0 26px}
+
+    .btn{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.75rem 1.1rem; border-radius:12px; text-decoration:none;
+      border:1px solid var(--border); background:var(--panel); box-shadow:var(--shadow-sm);
+    }
+    .btn-primary{
+      background:linear-gradient(180deg, var(--primary), color-mix(in oklab, var(--primary), black 14%));
+      color:#fff; border-color:transparent;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .pill{padding:.35rem .7rem; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-weight:600; display:inline-block}
+
+    /* ---------- Navbar ---------- */
+    .navwrap{
+      position:sticky; top:0; z-index:80;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:color-mix(in oklab, var(--bg), transparent 25%);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.7rem 0;
+    }
+    .logo{font-weight:900; letter-spacing:.08em}
+    .menu{display:flex; gap:14px; align-items:center}
+    .menu a{padding:.55rem .8rem; text-decoration:none; border-radius:10px; border:1px solid transparent}
+    .menu a:hover{border-color:var(--border)}
+    .hamb{display:none; background:none; border:0; padding:.5rem; border-radius:10px}
+    .theme-toggle{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:.5rem .7rem; cursor:pointer}
+
+    @media (max-width:860px){
+      .hamb{display:inline-flex}
+      .menu{position:fixed; inset:60px 12px auto 12px; top:64px;
+        flex-direction:column; align-items:stretch; background:var(--panel);
+        border:1px solid var(--border); border-radius:14px; padding:10px; box-shadow:var(--shadow); display:none}
+      .menu.show{display:flex}
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{padding:110px 0 90px; position:relative; overflow:hidden}
+    .hero .grid{
+      display:grid; gap:24px; grid-template-columns:1.1fr .9fr; align-items:center;
+    }
+    @media (max-width: 960px){ .hero .grid{grid-template-columns:1fr} }
+    .hero h1{font-size:clamp(34px,5.5vw,64px); margin:.2rem 0}
+    .hero p{color:var(--muted); margin:0 0 22px}
+    .hero-card{
+      background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+    }
+    .glow{
+      position:absolute; width:480px; height:480px; border-radius:50%;
+      background: radial-gradient(closest-side, color-mix(in oklab,var(--primary),transparent 50%), transparent);
+      filter: blur(50px); opacity:.5; pointer-events:none; right:-120px; top:-120px;
+      animation: float 10s ease-in-out infinite alternate;
+    }
+    @keyframes float { to { transform: translateY(30px) } }
+
+    /* ---------- Özellikler ---------- */
+    .features{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){ .features{grid-template-columns:1fr 1fr} }
+    @media (max-width:600px){ .features{grid-template-columns:1fr} }
+    .feature{
+      background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; box-shadow:var(--shadow-sm)
+    }
+    .feature h3{margin:.2rem 0}
+
+    /* ---------- Projeler ---------- */
+    .cards{display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width:960px){ .cards{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){ .cards{grid-template-columns:1fr} }
+    .card{
+      background:var(--panel); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm);
+      display:flex; flex-direction:column;
+    }
+    .card img{aspect-ratio: 16/10; object-fit:cover}
+    .card .body{padding:14px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{font-size:.85rem; padding:.25rem .55rem; border-radius:999px; border:1px solid var(--border); color:var(--muted)}
+
+    /* ---------- Referanslar ---------- */
+    .testis{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){ .testis{grid-template-columns:1fr 1fr} }
+    @media (max-width:600px){ .testis{grid-template-columns:1fr} }
+    .quote{
+      background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:var(--shadow-sm)
+    }
+    .quote strong{display:block; margin-top:8px}
+
+    /* ---------- Fiyatlandırma ---------- */
+    .pricing{display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){ .pricing{grid-template-columns:1fr 1fr} }
+    @media (max-width:600px){ .pricing{grid-template-columns:1fr} }
+    .plan{
+      background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:var(--shadow-sm);
+      display:flex; flex-direction:column; justify-content:space-between
+    }
+    .price{font-size:32px; font-weight:900; margin:.2rem 0 1rem}
+    .plan .list{padding:0; margin:0 0 1rem; list-style:none}
+    .plan .list li{margin:.35rem 0; padding-left:1.2rem; position:relative}
+    .plan .list li::before{content:"✓"; position:absolute; left:0; color:var(--primary); font-weight:900}
+    .plan .cta{margin-top:auto}
+
+    /* ---------- İletişim ---------- */
+    .form{
+      display:grid; gap:12px; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; box-shadow:var(--shadow)
+    }
+    label{display:grid; gap:6px; font-weight:600}
+    input, textarea{
+      font:inherit; color:inherit; background:var(--bg-soft); border:1px solid var(--border);
+      border-radius:12px; padding:.8rem .9rem; outline:none;
+    }
+    input:focus, textarea:focus{box-shadow: var(--ring); border-color: var(--primary)}
+    .grid-2{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+    @media (max-width:700px){ .grid-2{grid-template-columns:1fr} }
+
+    /* ---------- Footer ---------- */
+    .footer{padding:40px 0; border-top:1px solid var(--border); background:var(--bg-soft); color:var(--muted)}
+    .footgrid{display:grid; gap:16px; grid-template-columns:1fr auto; align-items:center}
+    @media (max-width:700px){ .footgrid{grid-template-columns:1fr} }
+
+    /* ---------- Reveal Animasyonu ---------- */
+    .reveal{opacity:0; transform: translateY(14px); transition: .6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* ---------- Back to top ---------- */
+    .totop{
+      position:fixed; right:16px; bottom:16px; z-index:90; opacity:0; pointer-events:none;
+      transition:.3s ease; border-radius:12px; border:1px solid var(--border); background:var(--panel); padding:.6rem .8rem; box-shadow:var(--shadow-sm)
+    }
+    .totop.show{opacity:1; pointer-events:auto}
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <div class="navwrap">
+    <div class="container nav">
+      <div class="logo">KENAN</div>
+      <nav class="menu" id="menu">
+        <a href="#hero">Ana Sayfa</a>
+        <a href="#features">Özellikler</a>
+        <a href="#projects">Projeler</a>
+        <a href="#testimonials">Referanslar</a>
+        <a href="#pricing">Fiyatlar</a>
+        <a href="#contact" class="btn btn-primary">İletişim</a>
+      </nav>
+      <div style="display:flex; gap:8px; align-items:center">
+        <button class="theme-toggle" id="themeBtn" aria-label="Tema Değiştir">🌗</button>
+        <button class="hamb" id="hamb" aria-label="Menüyü Aç/Kapat">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== HERO ====== -->
+  <header id="hero" class="hero container">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="grid">
+      <div>
+        <span class="pill">Frontend • Hız • Estetik</span>
+        <h1>Basit kodla <br>şık ve hızlı deneyimler.</h1>
+        <p>Semantik HTML, modern CSS ve vanilya JS ile hafif, erişilebilir ve ölçeklenebilir arayüzler geliştiriyorum.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a href="#projects" class="btn btn-primary">Projeleri Gör</a>
+          <a href="#contact" class="btn">Teklif Al</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <h3 style="margin:0 0 6px">Hızlı Önizleme</h3>
+        <p class="sub">Örnek bir kart; panel, gölge ve yumuşak kenarlar.</p>
+        <div style="display:grid; gap:10px; grid-template-columns:1fr 1fr">
+          <div class="feature"><strong>0 bağımlılık</strong><div class="sub">Sadece HTML/CSS/JS</div></div>
+          <div class="feature"><strong>Responsive</strong><div class="sub">Mobil öncelikli</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== ÖZELLİKLER ====== -->
+  <section id="features" class="section alt">
+    <div class="container">
+      <h2 class="heading">Neden benimle çalışmalı?</h2>
+      <p class="sub">Performans, erişilebilirlik ve bakım kolaylığı odaklı geliştirme.</p>
+      <div class="features">
+        <div class="feature reveal">
+          <h3>Performans</h3>
+          <p>CLS/TTFB/LCP metrikleri için optimize. Ağır kütüphanelere bağımlı değil.</p>
+        </div>
+        <div class="feature reveal">
+          <h3>Erişilebilirlik</h3>
+          <p>Renk kontrastı, klavye navigasyonu ve ARIA ile uyumlu.</p>
+        </div>
+        <div class="feature reveal">
+          <h3>Temiz Kod</h3>
+          <p>Semantik HTML, BEM'siz ama tutarlı sınıflar, minimum özel durum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJELER ====== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="heading">Projeler</h2>
+      <p class="sub">Örnek kartlar—görseller temsili.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <img src="https://picsum.photos/800/500?random=1" alt="Proje görseli 1">
+          <div class="body">
+            <h3>Landing Page</h3>
+            <p>Tek sayfa tanıtım; yüksek dönüşüm odaklı düzen.</p>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Vanilla JS</span>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://picsum.photos/800/500?random=2" alt="Proje görseli 2">
+          <div class="body">
+            <h3>Portfolyo</h3>
+            <p>Grid tabanlı, hızlı, sade ve genişletilebilir yapı.</p>
+            <div class="tags">
+              <span class="tag">Grid</span><span class="tag">Flex</span><span class="tag">A11y</span>
+            </div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="https://picsum.photos/800/500?random=3" alt="Proje görseli 3">
+          <div class="body">
+            <h3>Blog Şablonu</h3>
+            <p>Okunabilir tipografi, içerik odaklı bileşenler.</p>
+            <div class="tags">
+              <span class="tag">Typography</span><span class="tag">Dark/Light</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== REFERANSLAR ====== -->
+  <section id="testimonials" class="section alt">
+    <div class="container">
+      <h2 class="heading">Müşteri Yorumları</h2>
+      <div class="testis">
+        <div class="quote reveal">“Brief’i eksiksiz anlayıp kısa sürede yayına aldık.”<strong>— A. Yılmaz</strong></div>
+        <div class="quote reveal">“Performans skorları ciddi yükseldi, kullanıcı şikayetleri bitti.”<strong>— S. Kaya</strong></div>
+        <div class="quote reveal">“Sade ama premium görünen bir arayüz istedik; tam isabet.”<strong>— N. Demir</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FİYATLANDIRMA ====== -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <h2 class="heading">Fiyatlar</h2>
+      <p class="sub">İhtiyaca göre esnek paketler.</p>
+      <div class="pricing">
+        <div class="plan reveal">
+          <div>
+            <h3>Başlangıç</h3>
+            <div class="price">$299</div>
+            <ul class="list">
+              <li>1 sayfa landing</li>
+              <li>Responsive tasarım</li>
+              <li>3 revizyon</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn cta">Seç</a>
+        </div>
+        <div class="plan reveal" style="border-width:2px">
+          <div>
+            <h3>Profesyonel</h3>
+            <div class="price">$699</div>
+            <ul class="list">
+              <li>Çoklu sayfa site</li>
+              <li>Performans optimizasyonu</li>
+              <li>Formlar & temel JS</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn btn-primary cta">Seç</a>
+        </div>
+        <div class="plan reveal">
+          <div>
+            <h3>Kurumsal</h3>
+            <div class="price">$1299</div>
+            <ul class="list">
+              <li>Özel tasarım</li>
+              <li>Komponent kütüphanesi</li>
+              <li>Destek & eğitim</li>
+            </ul>
+          </div>
+          <a href="#contact" class="btn cta">Seç</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== İLETİŞİM ====== -->
+  <section id="contact" class="section alt">
+    <div class="container">
+      <h2 class="heading">İletişim</h2>
+      <p class="sub">Form demo amaçlıdır; backend yok.</p>
+      <form class="form reveal" id="contactForm">
+        <div class="grid-2">
+          <label>Ad Soyad
+            <input name="name" required placeholder="Kenan Ismayılov">
+          </label>
+          <label>E-posta
+            <input type="email" name="email" required placeholder="kenan@example.com">
+          </label>
+        </div>
+        <label>Konu
+          <input name="subject" placeholder="Proje teklifi">
+        </label>
+        <label>Mesaj
+          <textarea name="message" rows="5" required placeholder="Kısaca projenizden bahsedin..."></textarea>
+        </label>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit">Gönder</button>
+          <button class="btn" type="reset">Temizle</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container footgrid">
+      <small>© <span id="year"></span> Kenan • Tüm hakları saklıdır.</small>
+      <div style="display:flex; gap:10px; align-items:center">
+        <a class="btn" href="#hero" aria-label="Yukarı dön">Yukarı</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="toTop" class="totop" aria-label="Yukarı çık">↑</button>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script>
+    // Smooth anchor scroll davranışını desteklemeyen tarayıcılar için engelleme yok; CSS'te scroll-behavior var.
+
+    // Footer yılı
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobil menü
+    const hamb = document.getElementById('hamb');
+    const menu = document.getElementById('menu');
+    hamb.addEventListener('click', () => menu.classList.toggle('show'));
+    // Menü tıklanınca kapan
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('show')));
+
+    // Tema (dark/light/auto) toggle + localStorage
+    const themeBtn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const SAVED = localStorage.getItem('theme');
+    if (SAVED) root.setAttribute('data-theme', SAVED);
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'auto';
+      const next = current === 'dark' ? 'light' : current === 'light' ? 'auto' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      themeBtn.textContent = next === 'dark' ? '🌑' : next === 'light' ? '🌞' : '🌗';
+    });
+
+    // Reveal animasyonu (IntersectionObserver)
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold: 0.15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Back to top
+    const toTop = document.getElementById('toTop');
+    const toggleTop = () => {
+      if (window.scrollY > 500) toTop.classList.add('show'); else toTop.classList.remove('show');
+    };
+    toggleTop();
+    window.addEventListener('scroll', toggleTop);
+    toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Basit form demo
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      alert(`Teşekkürler ${data.name}! Size en kısa sürede dönüş yapacağım.`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
